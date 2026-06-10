@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Request | Memory</title>
+    <meta
+      name="description"
+      content="Send a Memory acne patch order request and receive checkout details from the Memory team."
+    >
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header utility-header">
+      <a class="brand" href="index.html" aria-label="Memory home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Memory</span>
+      </a>
+      <nav class="nav-links" aria-label="Utility navigation">
+        <a href="product.html">Product</a>
+        <a href="index.html#kits">Shop</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="button button-secondary header-link-button" href="product.html#bundle-options">Shop</a>
+    </header>
+
+    <main class="utility-page">
+      <section class="utility-hero order-hero">
+        <p class="eyebrow">Order request</p>
+        <h1>Reserve your Memory kit</h1>
+        <p>
+          Send the kit details below and the Memory team will reply with checkout
+          instructions before payment.
+        </p>
+      </section>
+
+      <section class="order-layout" aria-label="Memory order request">
+        <form
+          name="memory-order-request"
+          method="POST"
+          action="thank-you.html"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          class="order-form"
+          data-order-form
+        >
+          <input type="hidden" name="form-name" value="memory-order-request">
+          <input type="hidden" name="cart_items" value="" data-order-items>
+          <p class="hidden-field">
+            <label>
+              Do not fill this field
+              <input name="bot-field" autocomplete="off">
+            </label>
+          </p>
+
+          <div class="order-form-header">
+            <div>
+              <p class="eyebrow">Selected kits</p>
+              <h2>Order details</h2>
+            </div>
+            <span class="order-pill" data-order-meta>No kit selected</span>
+          </div>
+
+          <p class="form-alert" data-order-empty>
+            No kit is selected yet. You can still send the form and describe the kit in notes.
+          </p>
+
+          <div class="field-group">
+            <label for="order-summary">Kit selection</label>
+            <textarea
+              id="order-summary"
+              name="order_summary"
+              rows="5"
+              data-order-summary
+              required
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="estimated-subtotal">Estimated subtotal</label>
+            <input
+              id="estimated-subtotal"
+              name="estimated_subtotal"
+              type="text"
+              value="$0"
+              data-order-subtotal
+              readonly
+            >
+            <p class="field-note">Shipping, taxes, and discounts are confirmed before payment.</p>
+          </div>
+
+          <div class="order-form-grid">
+            <div class="field-group">
+              <label for="full-name">Name</label>
+              <input id="full-name" name="full_name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field-group">
+              <label for="shipping-zip">Shipping ZIP code</label>
+              <input
+                id="shipping-zip"
+                name="shipping_zip"
+                type="text"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                required
+              >
+            </div>
+            <div class="field-group">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="questions">Notes</label>
+            <textarea
+              id="questions"
+              name="questions"
+              rows="4"
+              placeholder="Preferred quantity, shipping notes, creator/wholesale questions..."
+            ></textarea>
+          </div>
+
+          <div class="order-actions">
+            <button class="button button-primary" type="submit">Send request</button>
+            <a class="button button-secondary" href="product.html#bundle-options">Update kits</a>
+          </div>
+        </form>
+
+        <aside class="order-side-panel" aria-labelledby="order-next-title">
+          <p class="eyebrow">Next step</p>
+          <h2 id="order-next-title">Manual checkout until the store is live.</h2>
+          <ol>
+            <li>We confirm stock, shipping, and final total.</li>
+            <li>You receive a secure checkout link or invoice.</li>
+            <li>Your Memory patches ship after payment is complete.</li>
+          </ol>
+          <p>
+            Once online checkout is live, this manual step can move behind the
+            main checkout button.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="Memory home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Memory</span>
+        </a>
+        <p>Low-profile hydrocolloid patches for everyday blemish care.</p>
+      </div>
+      <div class="footer-links footer-links-wrap">
+        <a href="product.html">Product</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-fineprint">
+        For external cosmetic use only. This starter site is not medical advice.
+      </p>
+    </footer>
+
+    <script src="site-config.js"></script>
+    <script src="order.js"></script>
+  </body>
+</html>

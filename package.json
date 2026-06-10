@@ -1,0 +1,13 @@
+{
+  "name": "memory-acne-patch-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/generate-seo.mjs --check && node scripts/generate-contact.mjs --check && node scripts/check-site.mjs && node scripts/check-order-prefill.mjs && node --check script.js && node --check order.js && node --check site-config.js",
+    "generate:contact": "node scripts/generate-contact.mjs",
+    "generate:seo": "node scripts/generate-seo.mjs",
+    "generate:site": "npm run generate:seo && npm run generate:contact",
+    "preview": "python3 -m http.server 8000"
+  }
+}
